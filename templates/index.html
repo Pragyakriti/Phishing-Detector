@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhishingURL Detector</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Background Animated Shapes -->
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+
+    <div class="container">
+        
+        <header>
+            <div class="logo">
+                <i class="fa-solid fa-shield-halved"></i> PhishingURL Detector
+            </div>
+            <p>Advanced Machine Learning URL Analysis</p>
+        </header>
+
+        <main>
+            <div class="glass-card main-card">
+                <form method="POST" action="/">
+                    <div class="search-box">
+                        <i class="fa-solid fa-link icon-link"></i>
+                        <input type="text" name="url" placeholder="Enter a URL to analyze (e.g., example.com)" required value="{{ url if url else '' }}" autocomplete="off">
+                        <button type="submit" class="btn-scan">Scan <i class="fa-solid fa-magnifying-glass"></i></button>
+                    </div>
+                </form>
+
+                {% if error %}
+                <div class="alert alert-error">
+                    <i class="fa-solid fa-circle-exclamation"></i> {{ error }}
+                </div>
+                {% endif %}
+            </div>
+
+            {% if is_phishing is defined %}
+            <div class="result-section fade-in">
+                
+                <div class="glass-card status-card {% if is_phishing %}danger{% else %}safe{% endif %}">
+                    <div class="status-icon">
+                        <i class="fa-solid {% if is_phishing %}fa-skull-crossbones{% else %}fa-check-circle{% endif %}"></i>
+                    </div>
+                    <div class="status-info">
+                        <h2>{% if is_phishing %}Malicious URL Detected!{% else %}Safe URL{% endif %}</h2>
+                        <div class="risk-bar-container">
+                            <div class="risk-bar" style="width: {{ risk_score }}%; background: {% if is_phishing %}#ff4757{% else %}#2ed573{% endif %};"></div>
+                        </div>
+                        <p class="risk-score">Risk Score: <span>{{ risk_score }}%</span></p>
+                    </div>
+                </div>
+
+                <div class="glass-card features-card">
+                    <h3>Extraction Details</h3>
+                    <div class="features-grid">
+                        <div class="feature-item">
+                            <span class="f-label">URL Length</span>
+                            <span class="f-value">{{ features.url_length }}</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="f-label">Domain Age (Days)</span>
+                            <span class="f-value">{{ features.domain_age_days if features.domain_age_days != -1 else 'Unknown' }}</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="f-label">Contains IP</span>
+                            <span class="f-value">{% if features.has_ip %}Yes{% else %}No{% endif %}</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="f-label">Contains '@' Symbol</span>
+                            <span class="f-value">{% if features.has_at_symbol %}Yes{% else %}No{% endif %}</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="f-label">Uses HTTPS</span>
+                            <span class="f-value">{% if features.has_https %}Yes{% else %}No{% endif %}</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="f-label">Subdomains Count</span>
+                            <span class="f-value">{{ features.count_subdomains }}</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            {% endif %}
+        </main>
+    </div>
+</body>
+</html>

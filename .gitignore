@@ -1,0 +1,21 @@
+# Environments
+venv/
+env/
+.env
+
+# Cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# IDEs
+.vscode/
+.idea/
+
+# Models and Data
+models/
+*.pkl
+
+# macOS
+.DS_Store

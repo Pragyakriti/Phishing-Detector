@@ -1,0 +1,9 @@
+flask
+scikit-learn
+pandas
+python-whois
+requests
+joblib
+waitress
+tldextract
+numpy
